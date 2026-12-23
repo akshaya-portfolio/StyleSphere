@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Men's Ethnic Wear | StyleSphere</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #fffaf5;
+            color: #39302e;
+        }
+
+        header {
+            background: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+            color: #842c46;
+        }
+
+        .logo span {
+            color: #c78b72;
+        }
+
+        header a {
+            text-decoration: none;
+            color: #842c46;
+            font-weight: bold;
+        }
+
+        .heading {
+            text-align: center;
+            padding: 40px 15px 25px;
+        }
+
+        .heading h1 {
+            color: #842c46;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .heading p {
+            color: #777;
+            font-size: 15px;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 30px;
+            padding: 25px 7% 50px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: 0.3s;
+            text-align: center;
+            padding-bottom: 20px;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+        }
+
+        .card h3 {
+            margin: 15px 5px 8px;
+            color: #842c46;
+        }
+
+        .price {
+            font-size: 19px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        button {
+            border: none;
+            padding: 10px 15px;
+            margin: 5px 3px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .wishlist {
+            background: #f5dce5;
+            color: #842c46;
+        }
+
+        .cart {
+            background: #842c46;
+            color: white;
+        }
+
+        button:hover {
+            opacity: 0.85;
+        }
+
+        footer {
+            background: #842c46;
+            color: white;
+            text-align: center;
+            padding: 18px;
+            margin-top: 20px;
+        }
+
+        @media(max-width: 600px) {
+            .heading h1 {
+                font-size: 25px;
+            }
+
+            .card img {
+                height: 280px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Style<span>Sphere</span></div>
+    <a href="/men">← Back to Men's Collection</a>
+</header>
+
+<section class="heading">
+    <h1>Men's Ethnic Wear</h1>
+    <p>Explore traditional fashion with a modern touch.</p>
+</section>
+
+<section class="products">
+
+    <!-- Product 1 -->
+    <div class="card">
+        <img src="{{ url_for('static', filename='images/men/ethnic/Ethnic_men1.jpeg') }}"
+             alt="Men's Ethnic Outfit">
+
+        <h3>Traditional Kurta Set</h3>
+        <p class="price">₹899</p>
+
+        <button class="wishlist"
+            onclick="addWishlist('Traditional Kurta Set',899,'{{ url_for('static', filename='images/men/ethnic/Ethnic_men1.jpeg') }}')">
+         Wishlist
+        </button>
+
+        <button class="cart"
+            onclick="addCart('Traditional Kurta Set',899,'{{ url_for('static', filename='images/men/ethnic/Ethnic_men1.jpeg') }}')">
+            Add to Cart
+        </button>
+    </div>
+
+    <!-- Product 2 -->
+    <div class="card">
+        <img src="{{ url_for('static', filename='images/men/ethnic/Ethnic_men2.jpeg') }}"
+             alt="Men's Festive Wear">
+
+        <h3>Festive Ethnic Wear</h3>
+        <p class="price">₹1,199</p>
+
+        <button class="wishlist"
+            onclick="addWishlist('Festive Ethnic Wear',1199,'{{ url_for('static', filename='images/men/ethnic/Ethnic_men2.jpeg') }}')">
+         Wishlist
+        </button>
+
+        <button class="cart"
+            onclick="addCart('Festive Ethnic Wear',1199,'{{ url_for('static', filename='images/men/ethnic/Ethnic_men2.jpeg') }}')">
+            Add to Cart
+        </button>
+    </div>
+
+    <!-- Product 3 -->
+    <div class="card">
+        <img src="{{ url_for('static', filename='images/men/ethnic/Ethnic_men3.jpeg') }}"
+             alt="Men's Traditional Collection">
+
+        <h3>Royal Traditional Outfit</h3>
+        <p class="price">₹1,499</p>
+
+        <button class="wishlist"
+            onclick="addWishlist('Royal Traditional Outfit',1499,'{{ url_for('static', filename='images/men/ethnic/Ethnic_men3.jpeg') }}')">
+         Wishlist
+        </button>
+
+        <button class="cart"
+            onclick="addCart('Royal Traditional Outfit',1499,'{{ url_for('static', filename='images/men/ethnic/Ethnic_men3.jpeg') }}')">
+            Add to Cart
+        </button>
+    </div>
+
+</section>
+
+<footer>
+    © 2026 StyleSphere | Your Style. Your Story.
+</footer>
+
+<script>
+    function addWishlist(name, price, image) {
+        let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+
+        wishlist.push({
+            name: name,
+            price: price,
+            image: image
+        });
+
+        localStorage.setItem("wishlist", JSON.stringify(wishlist));
+
+        alert(name + " added to Wishlist!");
+    }
+
+    function addCart(name, price, image) {
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+        cart.push({
+            name: name,
+            price: price,
+            image: image,
+            quantity: 1
+        });
+
+        localStorage.setItem("cart", JSON.stringify(cart));
+
+        alert(name + " added to Cart!");
+    }
+</script>
+
+</body>
+</html>

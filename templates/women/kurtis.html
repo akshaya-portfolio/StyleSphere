@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Kurtis Collection | StyleSphere</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #fffaf5;
+            color: #39302e;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background: #f5e6e8;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #842c46;
+        }
+
+        .logo span {
+            color: #c0788d;
+        }
+
+        header a {
+            color: #842c46;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .section {
+            padding: 40px 5%;
+            text-align: center;
+        }
+
+        h1 {
+            color: #842c46;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #777;
+            margin-bottom: 30px;
+        }
+
+        .product-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .product-card h3 {
+            margin: 12px 0 8px;
+            color: #842c46;
+        }
+
+        .description {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            font-weight: bold;
+            margin-bottom: 12px;
+            font-size: 18px;
+        }
+
+        button {
+            padding: 9px 12px;
+            border: none;
+            border-radius: 6px;
+            background: #842c46;
+            color: white;
+            cursor: pointer;
+            margin: 4px;
+        }
+
+        button:hover {
+            background: #c0788d;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #f5e6e8;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Style<span>Sphere</span></div>
+
+    <a href="/women">← Back to Women's Collection</a>
+</header>
+
+<section class="section">
+
+    <h1>Kurtis Collection</h1>
+
+    <p class="subtitle">
+        Discover beautiful ethnic styles for every occasion.
+    </p>
+
+    <div class="product-container">
+
+        <!-- Product 1 -->
+        <div class="product-card">
+
+            <img src="{{ url_for('static', filename='images/kurtis/Kurti1.jpeg') }}">
+
+            <h3>Navy Blue Floral Kurta Set</h3>
+
+            <p class="description">
+                Elegant floral printed kurta with matching dupatta.
+            </p>
+
+            <p class="price">₹899</p>
+
+            <button
+             onclick="addWishlist('Navy Blue Floral Kurta Set', 899, '{{ url_for('static', filename='images/kurtis/Kurti1.jpeg') }}')">Wishlist
+            </button>
+
+            <button class="cart" onclick="addCart('Navy Blue Floral Kurta Set', 899, '{{ url_for('static', filename='images/kurtis/Kurti1.jpeg') }}')">
+              Add to Cart
+            </button>
+
+        </div>
+
+
+        <!-- Product 2 -->
+        <div class="product-card">
+
+            <img src="{{ url_for('static', filename='images/kurtis/Kurti2.jpeg') }}">
+
+            <h3>White Floral Embroidered Set</h3>
+
+            <p class="description">
+                Elegant white outfit with beautiful floral embroidery.
+            </p>
+
+            <p class="price">₹799</p>
+<button 
+onclick="addWishlist('White Floral Embroidered Set', 799, '{{ url_for('static', filename='images/kurtis/Kurti2.jpeg') }}')">Wishlist
+</button>
+            <button class="cart" onclick="addCart('White Floral Embroidered Set', 799, '{{ url_for('static', filename='images/kurtis/Kurti2.jpeg') }}')">
+                Add to Cart
+            </button>
+        </div>
+
+
+        <!-- Product 3 -->
+        <div class="product-card">
+
+            <img src="{{ url_for('static', filename='images/kurtis/Kurti3.jpeg') }}">
+
+            <h3>Teal Embroidered Kurta Set</h3>
+
+            <p class="description">
+                Stylish teal kurta with detailed embroidery and dupatta.
+            </p>
+
+            <p class="price">₹1,199</p>
+            <button
+             onclick="addWishlist('Teal Embroidered Kurta Set', 1199, '{{ url_for('static', filename='images/kurtis/Kurti3.jpeg') }}')">Wishlist
+            </button>
+            <button class="cart" onclick="addCart('Teal Embroidered Kurta Set', 1199, '{{ url_for('static', filename='images/kurtis/Kurti3.jpeg') }}')">
+             Add to Cart
+              </button>
+
+        </div>
+
+
+        <!-- Product 4 -->
+        <div class="product-card">
+
+            <img src="{{ url_for('static', filename='images/kurtis/Kurti4.jpeg') }}">
+
+            <h3>Purple Traditional Kurta Set</h3>
+
+            <p class="description">
+                Traditional purple outfit with elegant detailing.
+            </p>
+
+            <p class="price">₹999</p>
+           <button onclick="addWishlist('Purple Traditional Kurta Set', 999, '{{ url_for('static', filename='images/kurtis/Kurti4.jpeg') }}')">Wishlist
+           </button>
+<button class="cart" onclick="addCart('Purple Traditional Kurta Set', 999, '{{ url_for('static', filename='images/kurtis/Kurti4.jpeg') }}')">
+    Add to Cart
+</button>
+            
+
+        </div>
+
+
+        <!-- Product 5 -->
+        <div class="product-card">
+
+            <img src="{{ url_for('static', filename='images/kurtis/Kurti5.jpeg') }}">
+
+            <h3>Pink Festive Kurta Set</h3>
+
+            <p class="description">
+                Beautiful pink festive outfit with matching dupatta.
+            </p>
+
+            <p class="price">₹899</p>
+
+            <button
+             onclick="addWishlist('Pink Festive Kurta Set', 899, '{{ url_for('static', filename='images/kurtis/Kurti5.jpeg') }}')">Wishlist
+            </button>
+
+            <button class="cart" onclick="addCart('Pink Festive Kurta Set', 899, '{{ url_for('static', filename='images/kurtis/Kurti5.jpeg') }}')">
+             Add to Cart
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+    <h2>StyleSphere</h2>
+    <p>Explore Your Style. Express Your Identity.</p>
+</footer>
+<script>
+
+    function addWishlist(name, price, image) {
+
+        let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+
+        wishlist.push({
+            name: name,
+            price: price,
+            image: image
+        });
+
+        localStorage.setItem("wishlist", JSON.stringify(wishlist));
+
+        alert(name + " added to Wishlist!");
+    }
+
+
+    function addCart(name, price, image) {
+
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    cart.push({
+        name: name,
+        price: price,
+        image: image
+    });
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    alert(name + " added to Cart!");
+}
+</script>
+
+</body>
+</html>

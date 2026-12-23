@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Men Fashion | StyleSphere</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    
+    <style>
+        .category-card {
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .category-card:hover {
+            transform: translateY(-8px);
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Style<span>Sphere</span></div>
+    <a href="/" style="text-decoration:none; color:#842c46;">← Back to Home</a>
+</header>
+
+<section class="section">
+
+    <h1>Men's Collection</h1>
+
+    <p class="subtitle">
+        Discover modern fashion and redefine your style.
+    </p>
+
+    <div class="category-container">
+
+        <a href="/casual" class="category-card"
+           style="text-decoration:none; color:inherit;">
+            <h2>Casual Wear</h2>
+            <p>Comfortable styles for everyday fashion.</p>
+        </a>
+
+        <a href="/formal" class="category-card"
+           style="text-decoration:none; color:inherit;">
+            <h2>Formal Wear</h2>
+            <p>Smart outfits for professional occasions.</p>
+        </a>
+
+        <a href="/men-ethnic" class="category-card"
+           style="text-decoration:none; color:inherit;">
+            <h2>Ethnic Wear</h2>
+            <p>Traditional outfits with modern elegance.</p>
+        </a>
+
+    </div>
+
+</section>
+
+<footer>
+    <h2>StyleSphere</h2>
+    <p>Explore Your Style. Express Your Identity.</p>
+</footer>
+
+</body>
+</html>

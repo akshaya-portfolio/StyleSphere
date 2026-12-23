@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Western Wear | StyleSphere</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #fffaf5;
+            color: #39302e;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 6%;
+            background: #f5e6e8;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+            color: #842c46;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #842c46;
+            margin-left: 15px;
+            font-weight: bold;
+        }
+
+        .heading {
+            text-align: center;
+            padding: 40px 15px;
+        }
+
+        .heading h1 {
+            color: #842c46;
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .heading p {
+            color: #777;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            padding: 20px 6% 50px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            text-align: center;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.10);
+            padding-bottom: 18px;
+        }
+
+        .card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .card h3 {
+            margin: 15px 5px 8px;
+        }
+
+        .price {
+            color: #842c46;
+            font-size: 20px;
+            font-weight: bold;
+            margin: 10px;
+        }
+
+        button {
+            padding: 10px 13px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 4px;
+        }
+
+        .wishlist {
+            background: #f8e1e8;
+            color: #842c46;
+        }
+
+        .cart {
+            background: #842c46;
+            color: white;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #f5e6e8;
+            color: #842c46;
+        }
+
+        @media(max-width: 600px) {
+            .products {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+                padding: 15px;
+            }
+
+            .card img {
+                height: 210px;
+            }
+
+            nav a {
+                margin-left: 5px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">StyleSphere</div>
+
+    <nav>
+        <a href="/women">Women</a>
+        <a href="/wishlist">Wishlist</a>
+        <a href="/cart">Cart</a>
+    </nav>
+</header>
+
+<section class="heading">
+    <h1>Western Wear Collection</h1>
+    <p>Explore the Latest Western Fashion Trends</p>
+</section>
+
+<section class="products">
+
+    <div class="card">
+        <img src="{{ url_for('static', filename='images/western/Western1.jpeg') }}"
+             alt="Blue Printed Dress">
+
+        <h3>Blue Printed Dress</h3>
+        <p class="price">₹899</p>
+
+        <button class="wishlist"
+            onclick="addWishlist('Blue Printed Dress',899,'{{ url_for('static', filename='images/western/Western1.jpeg') }}')">
+            Wishlist
+        </button>
+
+       <button class="cart"onclick="addCart('Blue Printed Dress', 899, '{{ url_for('static', filename='images/western/Western1.jpeg') }}')">
+    Add to Cart
+      </button>
+    </div>
+
+
+    <div class="card">
+        <img src="{{ url_for('static', filename='images/western/Western2.jpeg') }}"
+             alt="Black Maxi Dress">
+
+        <h3>Black Maxi Dress</h3>
+        <p class="price">₹799</p>
+
+        <button class="wishlist"
+            onclick="addWishlist('Black Maxi Dress',799,'{{ url_for('static', filename='images/western/Western2.jpeg') }}')">
+            Wishlist
+        </button>
+
+        <button  class="cart"onclick="addCart('Black Maxi Dress', 799, '{{ url_for('static', filename='images/western/Western2.jpeg') }}')">
+    Add to Cart
+      </button>
+    </div>
+
+
+    <div class="card">
+        <img src="{{ url_for('static', filename='images/western/Western3.jpeg') }}"
+             alt="Printed Midi Dress">
+
+        <h3>Printed Midi Dress</h3>
+        <p class="price">₹599</p>
+
+        <button class="wishlist"
+            onclick="addWishlist('Printed Midi Dress',599,'{{ url_for('static', filename='images/western/Western3.jpeg') }}')">
+            Wishlist
+        </button>
+
+        <button class="cart" onclick="addCart('Printed Midi Dress', 599, '{{ url_for('static', filename='images/western/Western3.jpeg') }}')">
+    Add to Cart
+</button>
+    </div>
+
+
+    <div class="card">
+        <img src="{{ url_for('static', filename='images/western/Western4.jpeg') }}"
+             alt="Pink Maxi Dress">
+
+        <h3>Pink Maxi Dress</h3>
+        <p class="price">₹999</p>
+
+        <button class="wishlist"
+            onclick="addWishlist('Pink Maxi Dress',999,'{{ url_for('static', filename='images/western/Western4.jpeg') }}')">
+            Wishlist
+        </button>
+
+        <button  class="cart"onclick="addCart('Pink Maxi Dress', 999, '{{ url_for('static', filename='images/western/Western4.jpeg') }}')">
+    Add to Cart
+</button>
+    </div>
+
+
+    <div class="card">
+        <img src="{{ url_for('static', filename='images/western/Western5.jpeg') }}"
+             alt="Floral Dress">
+
+        <h3>Floral Dress</h3>
+        <p class="price">₹699</p>
+
+        <button class="wishlist"
+            onclick="addWishlist('Floral Dress',699,'{{ url_for('static', filename='images/western/Western5.jpeg') }}')">
+            Wishlist
+        </button>
+      <button class="cart" onclick="addCart('Floral Dress', 699, '{{ url_for('static', filename='images/western/Western5.jpeg') }}')">
+    Add to Cart
+</button>
+        
+    </div>
+
+</section>
+
+<footer>
+    © 2026 StyleSphere | Fashion For Everyone
+</footer>
+
+
+<!-- JavaScript Functions -->
+
+<script>
+
+    // Wishlist Function
+
+    function addWishlist(name, price, image) {
+
+        let items = JSON.parse(
+            localStorage.getItem("wishlist")
+        ) || [];
+
+        if (!items.some(item => item.name === name)) {
+
+            items.push({
+                name: name,
+                price: price,
+                image: image
+            });
+
+            localStorage.setItem(
+                "wishlist",
+                JSON.stringify(items)
+            );
+
+            alert("Added to Wishlist!");
+
+        } else {
+
+            alert("Already in Wishlist!");
+
+        }
+    }
+
+    // Add to Cart Function
+
+    function addCart(name, price, image) {
+
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    cart.push({
+        name: name,
+        price: price,
+        image: image
+    });
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    alert(name + " added to Cart!");
+}
+</script>
+</body>
+</html>

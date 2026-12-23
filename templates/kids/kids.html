@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kids Collection | StyleSphere</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #fffaf5;
+            color: #39302e;
+        }
+
+        header {
+            background: white;
+            padding: 22px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+            color: #842c46;
+        }
+
+        .logo span {
+            color: #c78b72;
+        }
+
+        header a {
+            text-decoration: none;
+            color: #842c46;
+            font-weight: bold;
+        }
+
+        .heading {
+            text-align: center;
+            padding: 60px 15px 35px;
+        }
+
+        .heading h1 {
+            font-size: 38px;
+            color: #842c46;
+            margin-bottom: 15px;
+        }
+
+        .heading p {
+            color: #777;
+        }
+
+        .collection {
+            display: flex;
+            justify-content: center;
+            gap: 35px;
+            flex-wrap: wrap;
+            padding: 30px 7% 70px;
+        }
+
+        .card {
+            width: 380px;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.09);
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-7px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 420px;
+            object-fit: cover;
+            display: block;
+            cursor: pointer;
+        }
+
+        .card-content {
+            padding: 25px 20px 30px;
+        }
+
+        .card-content h2 {
+            color: #842c46;
+            font-size: 25px;
+            margin-bottom: 12px;
+        }
+
+        .card-content p {
+            color: #777;
+            margin-bottom: 22px;
+            line-height: 1.5;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #842c46;
+            color: white;
+            padding: 12px 28px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background: #c78b72;
+        }
+
+        footer {
+            background: #842c46;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Style<span>Sphere</span></div>
+    <a href="/">Home</a>
+</header>
+
+<section class="heading">
+    <h1>Kids Collection</h1>
+    <p>Little Styles, Big Smiles – Fashion for Little Ones!</p>
+</section>
+
+<section class="collection">
+
+    <div class="card">
+        <a href="/girls">
+            <img src="{{ url_for('static', filename='images/kids/girls/Girls1.jpeg') }}"
+                 alt="Girls Wear">
+        </a>
+
+        <div class="card-content">
+            <h2>Girls Wear</h2>
+            <p>Discover beautiful dresses and trendy outfits for girls.</p>
+            <a href="/girls" class="btn">Explore Collection</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <a href="/boys">
+            <img src="{{ url_for('static', filename='images/kids/boys/Boys1.jpeg') }}"
+                 alt="Boys Wear">
+        </a>
+
+        <div class="card-content">
+            <h2>Boys Wear</h2>
+            <p>Explore stylish and comfortable outfits for boys.</p>
+            <a href="/boys" class="btn">Explore Collection</a>
+        </div>
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2026 StyleSphere. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
