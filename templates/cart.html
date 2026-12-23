@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Shopping Cart | StyleSphere</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #fffaf5;
+            color: #39302e;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background-color: #f5e6e8;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #842c46;
+        }
+
+        .logo span {
+            color: #c17b8d;
+        }
+
+        header a {
+            text-decoration: none;
+            color: #842c46;
+            font-weight: bold;
+        }
+
+        .section {
+            padding: 45px 7%;
+            min-height: 70vh;
+        }
+
+        h1 {
+            text-align: center;
+            color: #842c46;
+            margin-bottom: 15px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 35px;
+        }
+
+        .cart-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            background: white;
+            padding: 18px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        .cart-item img {
+            width: 120px;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .product-details {
+            flex: 1;
+        }
+
+        .product-details h3 {
+            color: #842c46;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .quantity {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .quantity button {
+            width: 30px;
+            height: 30px;
+            border: none;
+            background: #f5e6e8;
+            color: #842c46;
+            font-size: 18px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .remove-btn {
+            background: #842c46;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .cart-summary {
+            margin-top: 30px;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: right;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        .cart-summary h2 {
+            color: #842c46;
+            margin-bottom: 15px;
+        }
+
+        .checkout-btn {
+            margin-top: 15px;
+            padding: 12px 25px;
+            background: #842c46;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .empty-message {
+            text-align: center;
+            color: #777;
+            font-size: 18px;
+            margin-top: 50px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #f5e6e8;
+            color: #842c46;
+        }
+
+        @media(max-width: 600px) {
+            .cart-item {
+                flex-wrap: wrap;
+            }
+
+            .cart-item img {
+                width: 100px;
+                height: 120px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+
+        <div class="logo">
+            Style<span>Sphere</span>
+        </div>
+
+        <a href="/women">← Continue Shopping</a>
+
+    </header>
+
+
+    <!-- Cart Section -->
+    <section class="section">
+
+        <h1>My Shopping Cart </h1>
+
+        <p class="subtitle">
+            Review your favourite fashion products.
+        </p>
+
+        <div class="cart-container" id="cartContainer">
+        </div>
+
+        <p class="empty-message" id="emptyMessage"></p>
+
+        <div class="cart-summary" id="cartSummary">
+
+            <h2>Order Summary</h2>
+
+            <h3>
+                Total Amount: ₹<span id="totalAmount">0</span>
+            </h3>
+            <button class="checkout-btn" onclick="window.location.href='/checkout'">
+    Proceed to Checkout
+</button>
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <h2>StyleSphere</h2>
+
+        <p>Explore Your Style. Express Your Identity.</p>
+
+    </footer>
+
+
+    <!-- Cart JavaScript -->
+    <script>
+
+        let cart = JSON.parse(
+            localStorage.getItem("cart")
+        ) || [];
+
+
+        function displayCart() {
+
+            let container = document.getElementById("cartContainer");
+
+            let emptyMessage = document.getElementById("emptyMessage");
+
+            let summary = document.getElementById("cartSummary");
+
+            container.innerHTML = "";
+
+            let total = 0;
+
+            if (cart.length === 0) {
+
+                emptyMessage.innerText =
+                    "Your shopping cart is empty!";
+
+                summary.style.display = "none";
+
+                return;
+            }
+
+            emptyMessage.innerText = "";
+
+            summary.style.display = "block";
+
+
+            cart.forEach((product, index) => {
+
+                let quantity = product.quantity || 1;
+
+                let price = Number(product.price) || 0;
+
+                total += price * quantity;
+
+                let item = document.createElement("div");
+
+                item.className = "cart-item";
+
+                let image = document.createElement("img");
+                image.src = product.image;
+                image.alt = product.name;
+
+                let details = document.createElement("div");
+                details.className = "product-details";
+
+                let name = document.createElement("h3");
+                name.textContent = product.name;
+
+                let priceText = document.createElement("p");
+                priceText.className = "price";
+                priceText.textContent = "Price: ₹" + price;
+
+                let quantityBox = document.createElement("div");
+                quantityBox.className = "quantity";
+
+                let decrease = document.createElement("button");
+                decrease.textContent = "-";
+                decrease.onclick = function () {
+                    updateQuantity(index, -1);
+                };
+
+                let quantityText = document.createElement("span");
+                quantityText.textContent = quantity;
+
+                let increase = document.createElement("button");
+                increase.textContent = "+";
+                increase.onclick = function () {
+                    updateQuantity(index, 1);
+                };
+
+                quantityBox.append(decrease, quantityText, increase);
+
+                details.append(name, priceText, quantityBox);
+
+                let removeButton = document.createElement("button");
+                removeButton.className = "remove-btn";
+                removeButton.textContent = "Remove";
+
+                removeButton.onclick = function () {
+                    removeProduct(index);
+                };
+
+                item.append(image, details, removeButton);
+
+                container.appendChild(item);
+
+            });
+
+
+            document.getElementById("totalAmount").innerText = total;
+
+        }
+
+
+        function updateQuantity(index, change) {
+
+            cart[index].quantity = (cart[index].quantity || 1) + change;
+
+            if (cart[index].quantity <= 0) {
+                cart.splice(index, 1);
+            }
+
+            localStorage.setItem("cart", JSON.stringify(cart));
+
+            displayCart();
+
+        }
+
+
+        function removeProduct(index) {
+
+            cart.splice(index, 1);
+
+            localStorage.setItem("cart", JSON.stringify(cart));
+
+            displayCart();
+
+        }
+
+
+        function checkout() {
+
+            if (cart.length === 0) {
+                alert("Your cart is empty!");
+                return;
+            }
+
+            window.location.href = "/checkout";
+
+        }
+
+
+        displayCart();
+
+    </script>
+
+</body>
+
+</html>

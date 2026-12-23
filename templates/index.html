@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StyleSphere | Discover Your Style</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+
+        <div class="logo">Style<span>Sphere</span></div>
+
+        <!-- Search Box -->
+        <div class="search-box">
+
+            <input type="text"
+                   id="searchInput"
+                   placeholder="Search Women, Men, Kids..."
+                   onkeydown="if(event.key === 'Enter') searchCategory()">
+
+            <button onclick="searchCategory()">Search</button>
+
+        </div>
+
+<div class="header-icons">
+    <a href="/wishlist">Wishlist</a>
+    <a href="/cart">Cart</a>
+    <a href="/my_orders">My Orders</a>
+
+    {% if session.get('user_id') %}
+        <span>Welcome, {{ session.get('fullname').split()[-1] }}</span>
+        <a href="/logout">Logout</a>
+    {% else %}
+        <a href="/login">Login</a>
+        <a href="/register">Register</a>
+    {% endif %}
+</div>
+
+
+    </header>
+
+
+    <!-- Navigation -->
+    <nav>
+        <a href="/">Home</a>
+        <a href="/women">Women</a>
+        <a href="/men">Men</a>
+        <a href="/kids">Kids</a>
+    </nav>
+
+
+    <!-- Hero Section -->
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <p>YOUR STYLE. YOUR STORY.</p>
+
+            <h1>
+                Discover A Style<br>
+                That Defines You.
+            </h1>
+
+            <p>Explore fashion that matches your personality.</p>
+
+            <a href="/women" class="explore-btn">
+                Explore Collection
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- Main Collections -->
+    <section class="section">
+
+        <h2>Explore Our Collections</h2>
+
+        <p class="subtitle">
+            Discover fashion for every style and every generation.
+        </p>
+
+        <div class="category-container">
+
+            <div class="category-card">
+
+                <h3>Women's Fashion</h3>
+
+                <a href="/women">Explore Now</a>
+
+            </div>
+
+
+            <div class="category-card">
+
+                <h3>Men's Fashion</h3>
+
+                <a href="/men">Explore Now</a>
+
+            </div>
+
+            
+            <div class="category-card">
+
+                <h3>Kids Fashion</h3>
+
+                <a href="/kids">Explore Now</a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Occasion Section -->
+    <section class="section">
+
+        <h2>Shop By Occasion</h2>
+
+        <p class="subtitle">
+            Find the perfect look for every moment.
+        </p>
+
+        <div class="category-container">
+
+            <a href="/women" class="category-card">
+                College Wear
+            </a>
+
+            <a href="/formal" class="category-card">
+                Office Wear
+            </a>
+
+            <a href="/dresses" class="category-card">
+                Party Wear
+            </a>
+
+            <a href="/ethnic" class="category-card">
+                Traditional Wear
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- Style Section -->
+    <section class="section">
+
+        <h2>Discover Your Style</h2>
+
+        <p class="subtitle">
+            Choose a style that expresses your personality.
+        </p>
+
+        <div class="category-container">
+
+            <a href="/casual" class="style-card">
+                Casual
+            </a>
+
+            <a href="/formal" class="style-card">
+                Elegant
+            </a>
+
+            <a href="/western" class="style-card">
+                Trendy
+            </a>
+
+            <a href="/ethnic" class="style-card">
+                Ethnic
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <h2>StyleSphere</h2>
+
+        <p>Explore Your Style. Express Your Identity.</p>
+
+        <p>© 2026 StyleSphere. All Rights Reserved.</p>
+
+    </footer>
+
+
+    <!-- Search Functionality -->
+    <script>
+
+        function searchCategory() {
+
+            let search = document.getElementById("searchInput").value.toLowerCase().trim();
+
+            if (search === "women" || search === "woman" || search === "girls") {
+
+                window.location.href = "/women";
+
+            }
+
+            else if (search === "men" || search === "man" || search === "boys") {
+
+                window.location.href = "/men";
+
+            }
+
+            else if (search === "kids" || search === "kid" || search === "children") {
+
+                window.location.href = "/kids";
+
+            }
+
+            else if (search === "") {
+
+                alert("Please enter a category to search.");
+
+            }
+
+            else {
+
+                alert("Category not found. Please search Women, Men or Kids.");
+
+            }
+
+        }
+
+    </script>
+
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>

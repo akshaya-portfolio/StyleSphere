@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>StyleSphere - Demo Payment</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff5f7;
+            margin: 0;
+            padding: 0;
+        }
+
+        .payment-container {
+            width: 400px;
+            margin: 100px auto;
+            padding: 35px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        h2 {
+            color: #842c46;
+        }
+
+        p {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .order-id {
+            font-weight: bold;
+            color: #842c46;
+        }
+
+        button {
+            background: #842c46;
+            color: white;
+            border: none;
+            padding: 13px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            background: #692238;
+        }
+
+        .note {
+            font-size: 13px;
+            color: #888;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="payment-container">
+
+        <h2>StyleSphere Payment</h2>
+
+        <p>Order ID: <span class="order-id">#{{ order_id }}</span></p>
+
+        <p>Click below to simulate a successful demo payment.</p>
+
+        <form method="POST" action="/complete_payment">
+            <button type="submit">Pay Now (Demo)</button>
+        </form>
+
+        <p class="note">
+            This is a simulated payment. No real money is involved.
+        </p>
+
+    </div>
+
+</body>
+</html>

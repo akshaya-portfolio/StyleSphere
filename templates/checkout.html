@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Checkout | StyleSphere</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #fffaf5;
+            color: #39302e;
+        }
+
+        header {
+            background: #f5e6e8;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #842c46;
+        }
+
+        .logo span {
+            color: #c0788d;
+        }
+
+        header a {
+            color: #842c46;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 40px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #842c46;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            color: #842c46;
+            margin: 20px 0 15px;
+        }
+
+        label {
+            display: block;
+            margin: 12px 0 6px;
+            font-weight: bold;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        textarea {
+            resize: vertical;
+            height: 80px;
+        }
+
+        .order-summary {
+            background: #fff5f6;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .total {
+            font-size: 20px;
+            font-weight: bold;
+            color: #842c46;
+            margin-top: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            background: #842c46;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #c0788d;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #f5e6e8;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Style<span>Sphere</span></div>
+    <a href="/cart">← Back to Cart</a>
+</header>
+
+<div class="container">
+
+    <h1>Checkout</h1>
+    <p class="subtitle">Complete your order with StyleSphere.</p>
+
+    <form method="POST" action="/checkout">
+
+
+    <!-- CUSTOMER DETAILS -->
+<h2>Customer Details</h2>
+    <label>Full Name</label>
+    <input type="text" name="fullname" id="name"
+       placeholder="Enter your full name"
+       value="{{ user[0] if user else '' }}" required>
+<label>Email Address</label>
+
+    <input type="email" name="email" id="email"
+       placeholder="Enter your email"
+       value="{{ user[1] if user else '' }}" required>
+
+    <label>Phone Number</label>
+    <input type="tel" name="phone" id="phone"
+           placeholder="Enter phone number"
+           pattern="[0-9]{10}" maxlength="10" required>
+
+    <!-- DELIVERY ADDRESS -->
+    <h2>Delivery Address</h2>
+
+    <textarea name="address" id="address"
+              placeholder="Enter your complete address"
+              required></textarea>
+
+    <!-- PAYMENT METHOD -->
+    <h2>Payment Method</h2>
+
+    <div class="payment-method">
+
+        <label>
+            <input type="radio" name="payment_method"
+                   value="Cash on Delivery" required>
+            Cash on Delivery (COD)
+        </label>
+
+        <br><br>
+
+        <label>
+            <input type="radio" name="payment_method"
+                   value="Online Payment">
+            Online Payment (Demo)
+        </label>
+
+    </div>
+
+    <!-- ORDER SUMMARY -->
+    <h2>Order Summary</h2>
+
+    <div class="order-summary" id="orderSummary">
+    </div>
+
+    <button type="submit">Place Order</button>
+
+</form>
+</div>
+<footer>
+    <h2>StyleSphere</h2>
+    <p>Explore Your Style. Express Your Identity.</p>
+    <p>© 2026 StyleSphere. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    function displayOrder() {
+
+        let summary = document.getElementById("orderSummary");
+        let total = 0;
+
+        if (cart.length === 0) {
+            summary.innerHTML = "<p>Your cart is empty.</p>";
+            return;
+        }
+
+        let html = "";
+
+        cart.forEach(function(product) {
+
+            let price = Number(product.price) || 0;
+            let quantity = Number(product.quantity) || 1;
+
+            let subtotal = price * quantity;
+            total += subtotal;
+
+            html += `
+                <p>${product.name} × ${quantity}
+                - ₹${subtotal}</p><br>
+            `;
+
+        });
+
+        html += `<hr>
+                 <p class="total">Total Amount: ₹${total}</p>`;
+
+        summary.innerHTML = html;
+    }
+
+    function placeOrder(event) {
+
+        event.preventDefault();
+
+        if (cart.length === 0) {
+            alert("Your cart is empty!");
+            return;
+        }
+
+        let name = document.getElementById("name").value;
+
+        alert("Thank you, " + name +
+              "! Your order has been placed successfully.");
+
+        localStorage.removeItem("cart");
+
+        window.location.href = "/";
+    }
+
+    displayOrder();
+
+</script>
+
+</body>
+</html>

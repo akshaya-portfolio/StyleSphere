@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Wishlist | StyleSphere</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #fffaf5;
+            color: #39302e;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background-color: #f5e6e8;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #842c46;
+        }
+
+        .logo span {
+            color: #c17b8d;
+        }
+
+        header a {
+            text-decoration: none;
+            color: #842c46;
+            font-weight: bold;
+        }
+
+        .section {
+            padding: 50px 7%;
+            min-height: 70vh;
+        }
+
+        h1 {
+            text-align: center;
+            color: #842c46;
+            margin-bottom: 15px;
+        }
+
+        .subtitle {
+            text-align: center;
+            margin-bottom: 35px;
+            color: #777;
+        }
+
+        .wishlist-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .product-card h3 {
+            margin: 12px 0;
+            color: #842c46;
+        }
+
+        .price {
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        button {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 6px;
+            background: #842c46;
+            color: white;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        button:hover {
+            background: #a94d68;
+        }
+
+        .empty-message {
+            text-align: center;
+            font-size: 18px;
+            color: #777;
+            margin-top: 50px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #f5e6e8;
+            color: #842c46;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+
+        <div class="logo">
+            Style<span>Sphere</span>
+        </div>
+
+        <a href="/women">← Continue Shopping</a>
+
+    </header>
+
+
+    <!-- Wishlist Section -->
+    <section class="section">
+
+        <h1>My Wishlist </h1>
+
+        <p class="subtitle">
+            Your favourite fashion products in one place.
+        </p>
+
+        <div class="wishlist-container" id="wishlistContainer">
+        </div>
+
+        <p class="empty-message" id="emptyMessage">
+        </p>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <h2>StyleSphere</h2>
+
+        <p>Explore Your Style. Express Your Identity.</p>
+
+    </footer>
+
+
+    <!-- Wishlist JavaScript -->
+    <script>
+
+        function displayWishlist() {
+
+            let wishlist = JSON.parse(
+                localStorage.getItem("wishlist")
+            ) || [];
+
+            let container = document.getElementById("wishlistContainer");
+
+            let emptyMessage = document.getElementById("emptyMessage");
+
+            container.innerHTML = "";
+
+            if (wishlist.length === 0) {
+
+                emptyMessage.innerText =
+                    "Your wishlist is empty! Start exploring fashion.";
+
+                return;
+            }
+
+            emptyMessage.innerText = "";
+
+            wishlist.forEach((product, index) => {
+
+                let card = document.createElement("div");
+
+                card.className = "product-card";
+
+                card.innerHTML = `
+                    <img src="${product.image}" alt="${product.name}">
+
+                    <h3>${product.name}</h3>
+
+                    <p class="price">₹${product.price}</p>
+
+                    <button onclick="addToCart(${index})">
+                        Add to Cart
+                    </button>
+
+                    <button onclick="removeFromWishlist(${index})">
+                        Remove
+                    </button>
+                `;
+
+                container.appendChild(card);
+
+            });
+
+        }
+
+
+        function removeFromWishlist(index) {
+
+            let wishlist = JSON.parse(
+                localStorage.getItem("wishlist")
+            ) || [];
+
+            wishlist.splice(index, 1);
+
+            localStorage.setItem(
+                "wishlist",
+                JSON.stringify(wishlist)
+            );
+
+            displayWishlist();
+
+        }
+
+
+        function addToCart(index) {
+
+            let wishlist = JSON.parse(
+                localStorage.getItem("wishlist")
+            ) || [];
+
+            let cart = JSON.parse(
+                localStorage.getItem("cart")
+            ) || [];
+
+            cart.push(wishlist[index]);
+
+            localStorage.setItem(
+                "cart",
+                JSON.stringify(cart)
+            );
+
+            alert("Product added to cart successfully!");
+
+        }
+
+
+        displayWishlist();
+
+    </script>
+
+</body>
+
+</html>
