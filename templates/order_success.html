@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmation | StyleSphere</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .payment-details {
+            margin: 20px auto;
+            padding: 15px;
+            max-width: 350px;
+            background: #fff5f7;
+            border-radius: 10px;
+            color: #842c46;
+        }
+
+        .payment-details p {
+            margin: 10px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <section class="section">
+
+        <h2>Order Placed Successfully!</h2>
+
+        <p class="subtitle">
+            Thank you for shopping with StyleSphere.
+        </p>
+
+        <h3>Your Order ID: #{{ order_id }}</h3>
+
+        <p>Your order has been confirmed successfully.</p>
+
+        {% if payment_status %}
+        <div class="payment-details">
+
+            <h3>Payment Details</h3>
+
+            <p>
+                <strong>Payment Status:</strong>
+                {{ payment_status }}
+            </p>
+
+            <p>
+                <strong>Transaction ID:</strong>
+                {{ transaction_id }}
+            </p>
+
+        </div>
+        {% endif %}
+
+        <br>
+
+        <a href="/" class="explore-btn">Continue Shopping</a>
+
+    </section>
+
+</body>
+</html>
