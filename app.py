@@ -154,13 +154,12 @@ def boys():
 # WISHLIST PAGE
 @app.route("/wishlist")
 def wishlist():
-    return render_template("Wishlist.html")
-
+   return render_template("wishlist.html")
 
 # CART PAGE
 @app.route("/cart")
 def cart():
-    return render_template("Cart.html")
+    return render_template("cart.html")
 
 # CHECKOUT PAGE
 @app.route("/checkout", methods=["GET", "POST"])
