@@ -79,6 +79,7 @@
             width: 100%;
             height: 330px;
             object-fit: cover;
+            cursor: pointer;
         }
 
         .card h3 {
@@ -124,20 +125,52 @@
             padding: 20px;
             margin-top: 40px;
         }
-        .cart-btn {
-    background-color: #842c46;
-    color: white;
-    padding: 12px 20px;
-    border: none;
-    border-radius: 23px;
-    cursor: pointer;
-    font-size: 16px;
-    transition: 0.3s;
-}
 
-.cart-btn:hover {
-    background-color: #692238;
-}
+        .cart-btn {
+            background-color: #842c46;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 23px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .cart-btn:hover {
+            background-color: #692238;
+        }
+
+        /* Full Size Image Preview */
+
+        .image-preview {
+            display: none;
+            position: fixed;
+            z-index: 99999;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.9);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .image-preview img {
+            max-width: 95%;
+            max-height: 90vh;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border-radius: 5px;
+        }
+
+        .close-preview {
+            position: absolute;
+            top: 15px;
+            right: 30px;
+            color: white;
+            font-size: 45px;
+            cursor: pointer;
+        }
     </style>
 </head>
 
@@ -165,8 +198,8 @@
         </button>
 
         <button class="cart-btn"
-       onclick="addToCart('Casual Boys Outfit', 350, '{{ url_for('static', filename='images/kids/boys/Boys1.jpeg') }}')">
-       Add to Cart
+        onclick="addToCart('Casual Boys Outfit', 350, '{{ url_for('static', filename='images/kids/boys/Boys1.jpeg') }}')">
+            Add to Cart
         </button>
     </div>
 
@@ -178,13 +211,13 @@
 
         <button class="wishlist-btn"
         onclick="addToWishlist('Trendy Boys Outfit', 450, '{{ url_for('static', filename='images/kids/boys/Boys2.jpeg') }}')">
-         Wishlist
+            Wishlist
         </button>
 
         <button class="cart-btn"
-      onclick="addToCart('Trendy Boys Outfit', 450, '{{ url_for('static', filename='images/kids/boys/Boys2.jpeg') }}')">
-       Add to Cart
-    </button>
+        onclick="addToCart('Trendy Boys Outfit', 450, '{{ url_for('static', filename='images/kids/boys/Boys2.jpeg') }}')">
+            Add to Cart
+        </button>
     </div>
 
 </section>
@@ -194,6 +227,7 @@
 </footer>
 
 <script>
+
 function addToWishlist(name, price, image) {
 
     let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
@@ -215,7 +249,10 @@ function addToWishlist(name, price, image) {
 
     alert("Product added to Wishlist successfully!");
 }
+
+
 function addToCart(name, price, image) {
+
     let cart = JSON.parse(localStorage.getItem("cart")) || [];
 
     cart.push({
@@ -225,8 +262,66 @@ function addToCart(name, price, image) {
     });
 
     localStorage.setItem("cart", JSON.stringify(cart));
+
     alert(name + " added to Cart!");
 }
+
+
+// Full Size Image Preview
+
+const preview = document.createElement("div");
+
+preview.className = "image-preview";
+
+preview.innerHTML = `
+    <span class="close-preview">&times;</span>
+    <img src="" alt="Full Size Product">
+`;
+
+document.body.appendChild(preview);
+
+
+document.querySelectorAll(".card img").forEach(function(image) {
+
+    image.addEventListener("click", function() {
+
+        preview.querySelector("img").src = image.src;
+
+        preview.style.display = "flex";
+
+    });
+
+});
+
+
+preview.querySelector(".close-preview").addEventListener("click", function() {
+
+    preview.style.display = "none";
+
+});
+
+
+preview.addEventListener("click", function(event) {
+
+    if (event.target === preview) {
+
+        preview.style.display = "none";
+
+    }
+
+});
+
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+
+        preview.style.display = "none";
+
+    }
+
+});
+
 </script>
 
 </body>

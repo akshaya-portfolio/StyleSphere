@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -125,6 +124,37 @@
             text-align: center;
             padding: 20px;
         }
+
+        /* Full Size Image Preview */
+
+        .image-preview {
+            display: none;
+            position: fixed;
+            z-index: 99999;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.9);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .image-preview img {
+            max-width: 95%;
+            max-height: 90vh;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border-radius: 5px;
+        }
+
+        .close-preview {
+            position: absolute;
+            top: 15px;
+            right: 30px;
+            color: white;
+            font-size: 45px;
+            cursor: pointer;
+        }
     </style>
 </head>
 
@@ -143,7 +173,7 @@
 <section class="collection">
 
     <div class="card">
-        <a href="/girls">
+        <a href="/girls" class="category-link">
             <img src="{{ url_for('static', filename='images/kids/girls/Girls1.jpeg') }}"
                  alt="Girls Wear">
         </a>
@@ -156,7 +186,7 @@
     </div>
 
     <div class="card">
-        <a href="/boys">
+        <a href="/boys" class="category-link">
             <img src="{{ url_for('static', filename='images/kids/boys/Boys1.jpeg') }}"
                  alt="Boys Wear">
         </a>
@@ -173,6 +203,67 @@
 <footer>
     <p>© 2026 StyleSphere. All Rights Reserved.</p>
 </footer>
+
+<script>
+
+// Full Size Image Preview
+
+const preview = document.createElement("div");
+
+preview.className = "image-preview";
+
+preview.innerHTML = `
+    <span class="close-preview">&times;</span>
+    <img src="" alt="Full Size Product">
+`;
+
+document.body.appendChild(preview);
+
+
+document.querySelectorAll(".card img").forEach(function(image) {
+
+    image.addEventListener("click", function(event) {
+
+        event.preventDefault();
+
+        preview.querySelector("img").src = image.src;
+
+        preview.style.display = "flex";
+
+    });
+
+});
+
+
+preview.querySelector(".close-preview").addEventListener("click", function() {
+
+    preview.style.display = "none";
+
+});
+
+
+preview.addEventListener("click", function(event) {
+
+    if (event.target === preview) {
+
+        preview.style.display = "none";
+
+    }
+
+});
+
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+
+        preview.style.display = "none";
+
+    }
+
+});
+
+</script>
 
 </body>
 </html>

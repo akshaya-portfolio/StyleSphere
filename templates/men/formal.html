@@ -31,6 +31,7 @@
             height: 280px;
             object-fit: cover;
             border-radius: 8px;
+            cursor: pointer;
         }
 
         .product-card h3 {
@@ -50,6 +51,37 @@
             padding: 10px;
             margin: 5px;
             border-radius: 5px;
+            cursor: pointer;
+        }
+
+        /* Full Size Image Preview */
+
+        .image-preview {
+            display: none;
+            position: fixed;
+            z-index: 99999;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.9);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .image-preview img {
+            max-width: 95%;
+            max-height: 90vh;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border-radius: 5px;
+        }
+
+        .close-preview {
+            position: absolute;
+            top: 15px;
+            right: 30px;
+            color: white;
+            font-size: 45px;
             cursor: pointer;
         }
     </style>
@@ -77,14 +109,15 @@
 
     <div class="product-card">
 
-        <img src="{{ url_for('static', filename='images/men/formal/Formal1.jpeg') }}">
+        <img src="{{ url_for('static', filename='images/men/formal/Formal1.jpeg') }}"
+             alt="Classic Formal Outfit">
 
         <h3>Classic Formal Outfit</h3>
 
         <p class="price">₹799</p>
 
         <button onclick="addWishlist('Classic Formal Outfit',799,'{{ url_for('static', filename='images/men/formal/Formal1.jpeg') }}')">
-         Wishlist
+            Wishlist
         </button>
 
         <button onclick="addCart('Classic Formal Outfit',799,'{{ url_for('static', filename='images/men/formal/Formal1.jpeg') }}')">
@@ -96,18 +129,19 @@
 
     <div class="product-card">
 
-        <img src="{{ url_for('static', filename='images/men/formal/Formal2.jpeg') }}">
+        <img src="{{ url_for('static', filename='images/men/formal/Formal2.jpeg') }}"
+             alt="Professional Office Outfit">
 
         <h3>Professional Office Outfit</h3>
 
         <p class="price">₹999</p>
 
         <button onclick="addWishlist('Professional Office Outfit',999,'{{ url_for('static', filename='images/men/formal/Formal2.jpeg') }}')">
-         Wishlist
+            Wishlist
         </button>
 
         <button onclick="addCart('Professional Office Outfit',999,'{{ url_for('static', filename='images/men/formal/Formal2.jpeg') }}')">
-             Add to Cart
+            Add to Cart
         </button>
 
     </div>
@@ -115,7 +149,8 @@
 
     <div class="product-card">
 
-        <img src="{{ url_for('static', filename='images/men/formal/Formal3.jpeg') }}">
+        <img src="{{ url_for('static', filename='images/men/formal/Formal3.jpeg') }}"
+             alt="Elegant Formal Outfit">
 
         <h3>Elegant Formal Outfit</h3>
 
@@ -126,7 +161,7 @@
         </button>
 
         <button onclick="addCart('Elegant Formal Outfit',1199,'{{ url_for('static', filename='images/men/formal/Formal3.jpeg') }}')">
-             Add to Cart
+            Add to Cart
         </button>
 
     </div>
@@ -166,6 +201,62 @@ function addCart(name, price, image) {
 
     alert(name + " added to Cart!");
 }
+
+
+// Full Size Image Preview
+
+const preview = document.createElement("div");
+
+preview.className = "image-preview";
+
+preview.innerHTML = `
+    <span class="close-preview">&times;</span>
+    <img src="" alt="Full Size Product">
+`;
+
+document.body.appendChild(preview);
+
+
+document.querySelectorAll(".product-card img").forEach(function(image) {
+
+    image.addEventListener("click", function() {
+
+        preview.querySelector("img").src = image.src;
+
+        preview.style.display = "flex";
+
+    });
+
+});
+
+
+preview.querySelector(".close-preview").addEventListener("click", function() {
+
+    preview.style.display = "none";
+
+});
+
+
+preview.addEventListener("click", function(event) {
+
+    if (event.target === preview) {
+
+        preview.style.display = "none";
+
+    }
+
+});
+
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+
+        preview.style.display = "none";
+
+    }
+
+});
 
 </script>
 

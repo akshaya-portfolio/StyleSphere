@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -7,8 +7,7 @@
 
     <title>Casual Wear | StyleSphere</title>
 
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 
     <style>
         .products {
@@ -31,6 +30,7 @@
             height: 280px;
             object-fit: cover;
             border-radius: 8px;
+            cursor: pointer;
         }
 
         .product-card h3 {
@@ -52,8 +52,38 @@
             border-radius: 5px;
             cursor: pointer;
         }
-    </style>
 
+        /* Full Size Image Preview */
+
+        .image-preview {
+            display: none;
+            position: fixed;
+            z-index: 99999;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.9);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .image-preview img {
+            max-width: 95%;
+            max-height: 90vh;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border-radius: 5px;
+        }
+
+        .close-preview {
+            position: absolute;
+            top: 15px;
+            right: 30px;
+            color: white;
+            font-size: 45px;
+            cursor: pointer;
+        }
+    </style>
 </head>
 
 <body>
@@ -75,57 +105,64 @@
 
 <div class="products">
 
+    <!-- Product 1 -->
+
     <div class="product-card">
 
-        <img src="{{ url_for('static', filename='images/men/casual/Casual1.jpeg') }}">
+        <img src="{{ url_for('static', filename='images/men/casual/Casual1.jpeg') }}"
+             alt="Men's Casual Outfit">
 
         <h3>Men's Casual Outfit</h3>
 
         <p class="price">₹599</p>
 
-        <button onclick="addWishlist('Men Casual Outfit',599,'{{ url_for('static', filename='images/men/casual/Casual1.jpeg') }}')">
+        <button onclick="addWishlist('Men Casual Outfit', 599, '{{ url_for('static', filename='images/men/casual/Casual1.jpeg') }}')">
             Wishlist
         </button>
 
-        <button onclick="addCart('Men Casual Outfit',599,'{{ url_for('static', filename='images/men/casual/Casual1.jpeg') }}')">
-             Add to Cart
+        <button onclick="addCart('Men Casual Outfit', 599, '{{ url_for('static', filename='images/men/casual/Casual1.jpeg') }}')">
+            Add to Cart
         </button>
 
     </div>
 
+    <!-- Product 2 -->
 
     <div class="product-card">
 
-        <img src="{{ url_for('static', filename='images/men/casual/Casual2.jpeg') }}">
+        <img src="{{ url_for('static', filename='images/men/casual/Casual2.jpeg') }}"
+             alt="Smart Casual Outfit">
 
         <h3>Smart Casual Outfit</h3>
 
         <p class="price">₹799</p>
 
-        <button onclick="addWishlist('Smart Casual Outfit',799,'{{ url_for('static', filename='images/men/casual/Casual2.jpeg') }}')">
-         Wishlist
+        <button onclick="addWishlist('Smart Casual Outfit', 799, '{{ url_for('static', filename='images/men/casual/Casual2.jpeg') }}')">
+            Wishlist
         </button>
 
-        <button onclick="addCart('Smart Casual Outfit',799,'{{ url_for('static', filename='images/men/casual/Casual2.jpeg') }}')">
-             Add to Cart
+        <button onclick="addCart('Smart Casual Outfit', 799, '{{ url_for('static', filename='images/men/casual/Casual2.jpeg') }}')">
+            Add to Cart
         </button>
 
     </div>
 
+    <!-- Product 3 -->
 
     <div class="product-card">
 
-        <img src="{{ url_for('static', filename='images/men/casual/Casual3.jpeg') }}">
+        <img src="{{ url_for('static', filename='images/men/casual/Casual3.jpeg') }}"
+             alt="Blue Casual Outfit">
 
         <h3>Blue Casual Outfit</h3>
 
         <p class="price">₹699</p>
 
-        <button onclick="addWishlist('Blue Casual Outfit',699,'{{ url_for('static', filename='images/men/casual/Casual3.jpeg') }}')">
+        <button onclick="addWishlist('Blue Casual Outfit', 699, '{{ url_for('static', filename='images/men/casual/Casual3.jpeg') }}')">
             Wishlist
         </button>
 
-        <button onclick="addCart('Blue Casual Outfit',699,'{{ url_for('static', filename='images/men/casual/Casual3.jpeg') }}')">
+        <button onclick="addCart('Blue Casual Outfit', 699, '{{ url_for('static', filename='images/men/casual/Casual3.jpeg') }}')">
             Add to Cart
         </button>
 
@@ -133,40 +170,103 @@
 
 </div>
 
-
 <script>
 
-function addWishlist(name, price, image) {
+    // Wishlist Function
 
-    let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+    function addWishlist(name, price, image) {
 
-    wishlist.push({
-        name: name,
-        price: price,
-        image: image
+        let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+
+        wishlist.push({
+            name: name,
+            price: price,
+            image: image
+        });
+
+        localStorage.setItem("wishlist", JSON.stringify(wishlist));
+
+        alert(name + " added to Wishlist!");
+    }
+
+
+    // Cart Function
+
+    function addCart(name, price, image) {
+
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+        cart.push({
+            name: name,
+            price: price,
+            image: image,
+            quantity: 1
+        });
+
+        localStorage.setItem("cart", JSON.stringify(cart));
+
+        alert(name + " added to Cart!");
+    }
+
+
+    // Full Size Image Preview
+
+    const preview = document.createElement("div");
+
+    preview.className = "image-preview";
+
+    preview.innerHTML = `
+        <span class="close-preview">&times;</span>
+        <img src="" alt="Full Size Product">
+    `;
+
+    document.body.appendChild(preview);
+
+
+    // Open Image
+
+    document.querySelectorAll(".product-card img").forEach(function(image) {
+
+        image.addEventListener("click", function() {
+
+            preview.querySelector("img").src = image.src;
+
+            preview.style.display = "flex";
+
+        });
+
     });
 
-    localStorage.setItem("wishlist", JSON.stringify(wishlist));
 
-    alert(name + " added to Wishlist!");
-}
+    // Close Button
 
+    preview.querySelector(".close-preview").addEventListener("click", function() {
 
-function addCart(name, price, image) {
+        preview.style.display = "none";
 
-    let cart = JSON.parse(localStorage.getItem("cart")) || [];
-
-    cart.push({
-        name: name,
-        price: price,
-        image: image,
-        quantity: 1
     });
 
-    localStorage.setItem("cart", JSON.stringify(cart));
 
-    alert(name + " added to Cart!");
-}
+    // Close Outside Click
+
+    preview.addEventListener("click", function(event) {
+
+        if (event.target === preview) {
+            preview.style.display = "none";
+        }
+
+    });
+
+
+    // Close Using Escape Key
+
+    document.addEventListener("keydown", function(event) {
+
+        if (event.key === "Escape") {
+            preview.style.display = "none";
+        }
+
+    });
 
 </script>
 

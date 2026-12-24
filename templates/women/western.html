@@ -76,6 +76,7 @@
             width: 100%;
             height: 300px;
             object-fit: cover;
+            cursor: pointer;
         }
 
         .card h3 {
@@ -112,6 +113,36 @@
             padding: 20px;
             background: #f5e6e8;
             color: #842c46;
+        }
+
+        /* Full Size Image Preview */
+
+        .image-preview {
+            display: none;
+            position: fixed;
+            z-index: 99999;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.9);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .image-preview img {
+            max-width: 95%;
+            max-height: 90vh;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .image-preview .close-preview {
+            position: absolute;
+            top: 15px;
+            right: 30px;
+            color: white;
+            font-size: 45px;
+            cursor: pointer;
         }
 
         @media(max-width: 600px) {
@@ -153,8 +184,7 @@
 <section class="products">
 
     <div class="card">
-        <img src="{{ url_for('static', filename='images/western/Western1.jpeg') }}"
-             alt="Blue Printed Dress">
+        <img src="{{ url_for('static', filename='images/western/Western1.jpeg') }}" alt="Blue Printed Dress">
 
         <h3>Blue Printed Dress</h3>
         <p class="price">₹899</p>
@@ -164,15 +194,14 @@
             Wishlist
         </button>
 
-       <button class="cart"onclick="addCart('Blue Printed Dress', 899, '{{ url_for('static', filename='images/western/Western1.jpeg') }}')">
-    Add to Cart
-      </button>
+        <button class="cart"
+            onclick="addCart('Blue Printed Dress',899,'{{ url_for('static', filename='images/western/Western1.jpeg') }}')">
+            Add to Cart
+        </button>
     </div>
 
-
     <div class="card">
-        <img src="{{ url_for('static', filename='images/western/Western2.jpeg') }}"
-             alt="Black Maxi Dress">
+        <img src="{{ url_for('static', filename='images/western/Western2.jpeg') }}" alt="Black Maxi Dress">
 
         <h3>Black Maxi Dress</h3>
         <p class="price">₹799</p>
@@ -182,15 +211,14 @@
             Wishlist
         </button>
 
-        <button  class="cart"onclick="addCart('Black Maxi Dress', 799, '{{ url_for('static', filename='images/western/Western2.jpeg') }}')">
-    Add to Cart
-      </button>
+        <button class="cart"
+            onclick="addCart('Black Maxi Dress',799,'{{ url_for('static', filename='images/western/Western2.jpeg') }}')">
+            Add to Cart
+        </button>
     </div>
 
-
     <div class="card">
-        <img src="{{ url_for('static', filename='images/western/Western3.jpeg') }}"
-             alt="Printed Midi Dress">
+        <img src="{{ url_for('static', filename='images/western/Western3.jpeg') }}" alt="Printed Midi Dress">
 
         <h3>Printed Midi Dress</h3>
         <p class="price">₹599</p>
@@ -200,15 +228,14 @@
             Wishlist
         </button>
 
-        <button class="cart" onclick="addCart('Printed Midi Dress', 599, '{{ url_for('static', filename='images/western/Western3.jpeg') }}')">
-    Add to Cart
-</button>
+        <button class="cart"
+            onclick="addCart('Printed Midi Dress',599,'{{ url_for('static', filename='images/western/Western3.jpeg') }}')">
+            Add to Cart
+        </button>
     </div>
 
-
     <div class="card">
-        <img src="{{ url_for('static', filename='images/western/Western4.jpeg') }}"
-             alt="Pink Maxi Dress">
+        <img src="{{ url_for('static', filename='images/western/Western4.jpeg') }}" alt="Pink Maxi Dress">
 
         <h3>Pink Maxi Dress</h3>
         <p class="price">₹999</p>
@@ -218,15 +245,14 @@
             Wishlist
         </button>
 
-        <button  class="cart"onclick="addCart('Pink Maxi Dress', 999, '{{ url_for('static', filename='images/western/Western4.jpeg') }}')">
-    Add to Cart
-</button>
+        <button class="cart"
+            onclick="addCart('Pink Maxi Dress',999,'{{ url_for('static', filename='images/western/Western4.jpeg') }}')">
+            Add to Cart
+        </button>
     </div>
 
-
     <div class="card">
-        <img src="{{ url_for('static', filename='images/western/Western5.jpeg') }}"
-             alt="Floral Dress">
+        <img src="{{ url_for('static', filename='images/western/Western5.jpeg') }}" alt="Floral Dress">
 
         <h3>Floral Dress</h3>
         <p class="price">₹699</p>
@@ -235,10 +261,11 @@
             onclick="addWishlist('Floral Dress',699,'{{ url_for('static', filename='images/western/Western5.jpeg') }}')">
             Wishlist
         </button>
-      <button class="cart" onclick="addCart('Floral Dress', 699, '{{ url_for('static', filename='images/western/Western5.jpeg') }}')">
-    Add to Cart
-</button>
-        
+
+        <button class="cart"
+            onclick="addCart('Floral Dress',699,'{{ url_for('static', filename='images/western/Western5.jpeg') }}')">
+            Add to Cart
+        </button>
     </div>
 
 </section>
@@ -247,18 +274,13 @@
     © 2026 StyleSphere | Fashion For Everyone
 </footer>
 
-
-<!-- JavaScript Functions -->
-
 <script>
 
     // Wishlist Function
 
     function addWishlist(name, price, image) {
 
-        let items = JSON.parse(
-            localStorage.getItem("wishlist")
-        ) || [];
+        let items = JSON.parse(localStorage.getItem("wishlist")) || [];
 
         if (!items.some(item => item.name === name)) {
 
@@ -268,10 +290,7 @@
                 image: image
             });
 
-            localStorage.setItem(
-                "wishlist",
-                JSON.stringify(items)
-            );
+            localStorage.setItem("wishlist", JSON.stringify(items));
 
             alert("Added to Wishlist!");
 
@@ -286,18 +305,57 @@
 
     function addCart(name, price, image) {
 
-    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
 
-    cart.push({
-        name: name,
-        price: price,
-        image: image
+        cart.push({
+            name: name,
+            price: price,
+            image: image
+        });
+
+        localStorage.setItem("cart", JSON.stringify(cart));
+
+        alert(name + " added to Cart!");
+    }
+
+    // Full Size Product Image Preview
+
+    const preview = document.createElement("div");
+    preview.className = "image-preview";
+
+    preview.innerHTML = `
+        <span class="close-preview">&times;</span>
+        <img src="" alt="Full Size Product">
+    `;
+
+    document.body.appendChild(preview);
+
+    document.querySelectorAll(".card img").forEach(function(image) {
+
+        image.addEventListener("click", function() {
+            preview.querySelector("img").src = image.src;
+            preview.style.display = "flex";
+        });
+
     });
 
-    localStorage.setItem("cart", JSON.stringify(cart));
+    preview.querySelector(".close-preview").addEventListener("click", function() {
+        preview.style.display = "none";
+    });
 
-    alert(name + " added to Cart!");
-}
+    preview.addEventListener("click", function(event) {
+        if (event.target === preview) {
+            preview.style.display = "none";
+        }
+    });
+
+    document.addEventListener("keydown", function(event) {
+        if (event.key === "Escape") {
+            preview.style.display = "none";
+        }
+    });
+
 </script>
+
 </body>
 </html>
